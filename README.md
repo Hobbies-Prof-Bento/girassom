@@ -1,17 +1,49 @@
-# Girassom v0.4.4
+# Girassom
 
-Brinquedo eletrônico de luz e som que cresce com a criança: 4 botões grandes com face de acrílico que acende, um botão giratório no centro com um anel de 8 luzes, um buzzer com volume limitado e 8 jogos que vão dos 10 meses aos 5 anos ou mais.
+Brinquedo eletrônico de luz e som que cresce com a criança: 4 botões grandes com face de acrílico que acende, um botão giratório no centro com um anel de 8 luzes, um buzzer com volume limitado e 8 jogos que vão dos 10 meses aos 5 anos ou mais. Feito com ESP32, peças impressas em 3D e acrílico cortado a laser.
 
-> **Estado: protótipo de projeto, ainda não montado fisicamente.** Os encaixes foram conferidos numericamente (ver `verificacao/relatorio_encaixe.md`), a placa passou no DRC e o firmware passou no simulador, mas nada disso substitui a primeira montagem. Imprima as peças de teste antes das peças grandes. Não é um brinquedo certificado: use sempre com um adulto por perto.
+| Modelo 3D | Montado | Funcionando |
+|---|---|---|
+| ![Render do Girassom](imagens/girassom-render.jpg) | ![Girassom montado](imagens/fotos/girassom-montado.jpg) | ![Girassom com as luzes acesas](imagens/fotos/girassom-luzes-acesas.jpg) |
+
+> **Versão 0.4.4, em desenvolvimento.** A versão com fios soldados (B) teve a primeira montagem, e as correções dessa montagem estão nas versões 0.4.3 e 0.4.4. A versão com placa de circuito (A) ainda não foi montada. Imprima as peças de teste antes das peças grandes. Não é um brinquedo certificado: use sempre com um adulto por perto.
+
+## Como funciona
+
+A criança aperta os botões coloridos e gira o botão do centro; o brinquedo responde com luz e som. Os jogos mudam conforme a idade, então o mesmo brinquedo serve do bebê que só quer apertar até a criança que já joga memória e conta.
+
+| Fase | Jogo | Idade | Como é |
+|---|---|---|---|
+| 1 | Toca e Brilha | 10 meses + | Tudo responde com luz e som, sem regra |
+| 2 | Cadê a Luz? | 18 meses + | Apertar o botão que está aceso |
+| 3 | Pianinho | 2 anos + | A luz mostra a próxima nota de 3 músicas |
+| 4 | Genius | 3 anos + | Memória: repetir a sequência que cresce |
+| 5 | Pega-Luz | 4 anos + | Reflexo: apertar antes de apagar, 3 vidas |
+| 6 | Roleta | 4 anos + | Parar a luz que gira em cima do alvo |
+| 7 | Contar | 4 anos + | Apertar tantas vezes quantas luzes acesas |
+| 8 | Cofre | 5 anos + | Achar o segredo girando, pelo som e pela luz |
+
+**Menu dos pais:** segure o giratório apertado e, junto, os botões 1 e 4 por 2 segundos. Girando, escolhe a fase (o anel mostra o número); o botão 1 liga ou desliga a trava de fase; os botões 3 e 4 baixam e sobem o volume (3 níveis); apertar o giratório sai e grava. Sai de fábrica na fase 1, com a trava ligada. Com a trava desligada, a criança maior troca de jogo sozinha segurando o giratório por 2 segundos.
+
+Qualquer botão acorda o brinquedo, que dorme sozinho depois de 3 minutos parado. O brilho e a nota mais aguda têm teto no código, e o firmware avisa e desliga quando a bateria fica fraca.
+
+## Do que é feito
+
+- **Cérebro:** ESP32 DevKit de 30 pinos, com firmware para PlatformIO ou Arduino IDE.
+- **Botões:** cada um tem aro impresso, disco de acrílico leitoso (2 ou 3 mm) por onde a luz sai, miolo branco que aperta a chave e dois LEDs de 5 mm. Tudo encaixado, sem cola.
+- **Centro:** encoder EC11 com anel de 8 LEDs e buzzer passivo com volume limitado.
+- **Energia:** duas células 18650 em série com BMS 2S, carregador USB-C, fusível de 1 A e chave geral.
+- **Caixa:** PETG, modelada em OpenSCAD de forma paramétrica.
+- **Duas versões de eletrônica:** A, com placa de circuito (KiCad), ou B, com fios soldados num chassi impresso. Cada uma tem o seu manual completo, em HTML e PDF.
 
 ## Por onde começar
 
 Escolha **uma** das duas versões de eletrônica e abra o manual dela. Cada manual é completo, do teste de impressão ao brinquedo fechado.
 
-| Versão | Manual para ler na tela (tem botão de imprimir) | PDF |
+| Versão | Manual para ler na tela (baixe e abra no navegador; tem botão de imprimir) | PDF |
 |---|---|---|
-| **A, placa de circuito** | `docs/manual/html/manual_A_placa.html` | `docs/manual/manual_A_placa.pdf` |
-| **B, fios soldados** | `docs/manual/html/manual_B_fios.html` | `docs/manual/manual_B_fios.pdf` |
+| **A, placa de circuito** | [manual_A_placa.html](docs/manual/html/manual_A_placa.html) | [manual_A_placa.pdf](docs/manual/manual_A_placa.pdf) |
+| **B, fios soldados** | [manual_B_fios.html](docs/manual/html/manual_B_fios.html) | [manual_B_fios.pdf](docs/manual/manual_B_fios.pdf) |
 
 Os HTML funcionam sozinhos (as figuras estão embutidas) e guardam no navegador os passos marcados como feitos.
 
@@ -28,25 +60,6 @@ Os HTML funcionam sozinhos (as figuras estão embutidas) e guardam no navegador 
 
 - ESP32 preso sem cola no chassi (apoio novo do lado do USB).
 - Manual B: passo novo para provar o ESP32 antes dos fios do giratório, mapas do 3V3 e do GND corrigidos e passo do cabo de energia refeito.
-
-## O que mudou na v0.4.2
-
-- **Carregador medido: 38 × 18 mm** (o anúncio dava a entender 25 × 18). Trilhos e paredes do berço ficaram mais compridos; as torres e a trava do carregador não mudaram. Quem já imprimiu a base da v0.4.1 só precisa cortar a paredinha de trás do berço (o manual mostra no passo do carregador).
-- **Fotos dos componentes** nas listas dos dois manuais (as que existem; as outras entram quando houver foto).
-
-## O que mudou na v0.4.1
-
-- **Energia com as peças compradas:** carregador step-up 2S USB-C (5 V para 8,4 V), BMS 2S 20 A com balanceamento (bolso maior na base) e fusível de vidro de 1 A num porta-fusível de fio, com berço próprio. O TP4056 não serve para 2S e saiu do projeto.
-- **Transistor BC337** no lugar do S8050 (entra girado na placa; na versão com fios é só seguir C, B, E).
-- Step-down confirmado: LM2596, módulo HW-411.
-
-## O que mudou na v0.4
-
-- **Botão em três peças, sem cola:** aro impresso (cor), disco de acrílico leitoso cortado a laser (por onde a luz sai) e miolo branco (apoia o disco e aperta a chave).
-- **Dois LEDs de 5 mm por botão**, cada um com o seu resistor.
-- **Acrílico de 2 mm ou de 3 mm:** mesmos desenhos de laser; há um miolo e um anel de luz para cada espessura.
-- Versão com fios: mais espaço entre o chassi e o ESP32 e rebaixos nas pernas das chaves e do encoder.
-- Dois manuais novos, um por versão, em HTML e PDF.
 
 Histórico completo em `CHANGELOG.md`.
 
@@ -89,7 +102,7 @@ Depois de mudar qualquer medida: `bash cad/exportar.sh` e `python3 verificacao/c
 
 ## Limitações conhecidas
 
-- Nada foi montado ainda. Só a placa de teste da v0.3 foi impressa.
+- Só a versão B foi montada, uma vez. A versão A (placa de circuito) ainda não foi montada.
 - O firmware ainda não foi compilado com o pacote ESP32 real. Foi compilado e testado contra um simulador em `firmware/teste/`.
 - A placa foi roteada por um script próprio. O DRC do KiCad dá zero erro elétrico e zero ligação faltando, mas vale abrir no KiCad e olhar antes de mandar fabricar.
 - Tempos e pesos de impressão são estimativas.
