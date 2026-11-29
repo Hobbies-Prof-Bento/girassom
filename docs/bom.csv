@@ -1,0 +1,43 @@
+grupo,item,quantidade,referencia,observacao,ja_tem
+eletronica,ESP32 DevKit 30 pinos,1,U1,fileiras a 25.4 mm (a placa aceita 23 a 28),sim
+eletronica,Chave tatil 12x12x7.3 mm,4,SW1-SW4,"Ryndack SKU 3307 (6 un, 2 de reserva)",comprar Ryndack
+eletronica,LED 5 mm difuso vermelho,2,LB1 LC1,dois por botao,sim
+eletronica,LED 5 mm difuso amarelo,2,LB2 LC2,,sim
+eletronica,LED 5 mm difuso verde,2,LB3 LC3,,sim
+eletronica,LED 5 mm difuso azul,2,LB4 LC4,resistor de 47 ohm,sim
+eletronica,LED 3 mm difuso amarelo ou branco quente,8,LA1-LA8,,sim
+eletronica,Encoder rotativo EC11 vertical com botao eixo D 20 mm,1,ENC1,Ryndack: EC11 5 terminais com chave L20 (eixo D conferido na foto),comprar Ryndack
+eletronica,Buzzer passivo 12 mm,1,BZ1,Ryndack: Buzzer Passivo 5V (12 x 9.5 mm),comprar Ryndack
+eletronica,Transistor NPN BC337-25 TO-92 (no lugar do S8050),1,Q1,Ryndack nao tem S8050; BC337 montado girado 180 graus (ordem C-B-E invertida),comprar Ryndack
+eletronica,Diodo 1N4148,1,D1,,comprar Ryndack
+eletronica,Resistor 150 ohm 1/4 W,6,R1-R3 R19-R21,LEDs vermelhos amarelos e verdes comuns; Ryndack vende de 50 em 50,comprar Ryndack
+eletronica,Resistor 47 ohm 1/4 W,2,R4 R22,LEDs azuis (ou brancos / verde puro); Ryndack vende de 50 em 50,comprar Ryndack
+eletronica,Resistor 220 ohm 1/4 W,8,R5-R12,LEDs do anel; Ryndack vende de 50 em 50,comprar Ryndack
+eletronica,Resistor 10 k 1/4 W,2,R13 R14,Ryndack vende de 50 em 50,comprar Ryndack
+eletronica,Resistor 100 k 1/4 W,1,R15,Ryndack vende de 50 em 50,comprar Ryndack
+eletronica,Resistor 22 k 1/4 W,1,R16,Ryndack vende de 50 em 50,comprar Ryndack
+eletronica,Resistor 1 k 1/4 W,1,R17,Ryndack vende de 50 em 50,comprar Ryndack
+eletronica,Resistor 100 ohm 1/4 W,1,R18,Ryndack vende de 50 em 50,comprar Ryndack
+eletronica,Capacitor ceramico disco 100 nF 50 V,1,C1,Ryndack vende de 10 em 10,comprar Ryndack
+eletronica,Capacitor eletrolitico 100 uF 35 V 6x11 mm,1,C2,equivalente ao de 16 V; 11 mm de altura,comprar Ryndack
+eletronica,Barra de pinos femea 1x40 passo 2.54 (cortar 2 de 15),1,U1,so versao A,so versao A (tirada do carrinho: primeiro sera a versao B)
+eletronica,Conector XH 3 vias: 2 machos + 2 alojamentos + 10 terminais,1,J1,terminais precisam de alicate de crimpar,comprar Ryndack
+eletronica,Placa de circuito impresso 168x120 mm,1,,so versao A; pcb/girassom_gerbers_v0.4.0.zip,so versao A (fica para depois)
+energia,Pack 2S de 18650 soldado a ponto,1,,nunca soldar direto na celula,sim
+energia,BMS 2S 20 A com balanceamento,1,,Mercado Livre MLBU3251135664 (no carrinho),comprar ML
+energia,"Carregador step-up 2S USB-C 5 V para 8,4 V 1 A",1,,Mercado Livre MLBU3212975069; placa medida 38 x 18 mm,comprar ML
+energia,Step-down LM2596 ajustavel HW-411,1,,modulo HW-411; ajustar para 5.0 V,sim
+energia,Fusivel de vidro 1 A 5x20 + porta-fusivel de meio de fio,1,,Ryndack nao tem PTC; 2 fusiveis (1 reserva); logo depois do BMS; precisa de lugar na base,comprar Ryndack
+energia,Chave gangorra KCD1-101 preta,1,,,comprar Ryndack
+mecanica,Inserto de latao M3 para plastico (furo 4.2 mm),24,,"versao B: 14 tampa, 8 base, 2 chassi; ML kit 100 un M3 x 5,7 x 4,6 mm (no carrinho)",comprar ML
+mecanica,Parafuso M3 x 16 cabeca cilindrica Allen,6,,fecha a caixa; ML 20 un inox (no carrinho),comprar ML
+mecanica,Parafuso M3 x 8,10,,versao B: 8 chassi + 2 suporte ESP32; ML (falta pôr no carrinho),comprar ML
+mecanica,Parafuso M3 x 6,8,,tampa da bateria e travas; ML (falta pôr no carrinho),comprar ML
+mecanica,Acrilico fundido 2 ou 3 mm para o anel 100x100 mm,1,,branco leitoso de preferencia,sim
+mecanica,Acrilico fundido 2 ou 3 mm para os 4 discos 200x50 mm,1,,leitoso; transparente so lixado,sim
+mecanica,Filamento PETG,500 g,,mais branco para os miolos e cor escura para o anel de luz,sim
+mecanica,Cabo manga 10 vias 26 AWG (1 m = 10 m de fio colorido),1 m,,versao B: ligacoes; tirar a capa preta,comprar Ryndack
+mecanica,"Termo-retratil preto 1,6 mm e 2,4 mm",1 m cada,,cobrir toda emenda,comprar Ryndack
+mecanica,Fita Kapton 10 mm,1 rolo,,isolar o ESP32,comprar Ryndack
+mecanica,Abracadeiras pequenas e espuma,,,prender fios e calcar a bateria,confirmar
+energia,Modulo TP4056 micro-USB,0,,nao usado: so carrega 1 celula; fica guardado,sim
