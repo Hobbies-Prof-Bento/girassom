@@ -459,7 +459,7 @@ def escreve(m, arquivo="manual_uso.html"):
               f"<title>Girassom: manual de uso</title>{fontes}<style>{css}</style></head><body class='vU'>"
               + barra("<button id='btn-imprimir' type='button'>Imprimir / salvar PDF</button>") + f"<main>{corpo}</main><script>{js}</script></body></html>")
     open(os.path.join(SAIDA, arquivo), "w").write(GM.embute(pagina))
-    frag = (f"<title>Girassom Manual de Uso</title><meta name='claude:viewport-fit-sides' content='cover'>{fontes}<style>{css}</style>"
+    frag = (f"<title>Girassom Manual de Uso</title>{fontes}<style>{css}</style>"
             f"<div class='vU raiz'>" + barra("") + f"<main>{corpo}</main></div>")
     open(os.path.join(SAIDA, "_pagina_" + arquivo), "w").write(GM.embute(frag))
     print("ok", arquivo, round(os.path.getsize(os.path.join(SAIDA, arquivo)) / 1e6, 2), "MB")

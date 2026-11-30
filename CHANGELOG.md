@@ -35,7 +35,7 @@ Correções do manual B depois da primeira montagem de verdade.
 
 - **Carregador medido:** a placa do step-up 2S USB-C tem 38 × 18 mm, não 25 × 18 como o anúncio sugeria. Os trilhos, as paredes laterais e o batente de trás do berço ficaram 13 mm mais compridos para dentro da caixa. As torres e a trava do carregador ficaram no mesmo lugar (agora medidas a partir do lado do USB), então a trava impressa continua servindo.
 - **Para quem já imprimiu a base da v0.4.1:** corte rente ao fundo a paredinha de trás do berço do carregador (a que tem um rasgo no meio, uns 28 mm para dentro da parede do USB) e lixe. A placa apoia nos trilhos curtos e a ponta que sobra fica no ar. O manual traz esse aviso no passo do carregador.
-- **Fotos reais dos componentes** nas tabelas dos dois manuais (`imagens/fotos/`). Por enquanto: ESP32 DevKit, step-down HW-411 e células 18650, recortadas das fotos enviadas pelo usuário. As outras entram quando houver foto: basta salvar `imagens/fotos/<nome>.jpg` com o nome da lista `FOTOS` em `docs/manual/gerar_manuais.py`.
+- **Fotos reais dos componentes** nas tabelas dos dois manuais (`imagens/fotos/`). Por enquanto: ESP32 DevKit, step-down HW-411 e células 18650, recortadas de fotos dos componentes usados na montagem. As outras entram quando houver foto: basta salvar `imagens/fotos/<nome>.jpg` com o nome da lista `FOTOS` em `docs/manual/gerar_manuais.py`.
 - **Manual B, passo 10 (insertos do chassi):** figura nova só com o chassi e os dois insertos dourados sobre os postes, e texto que diz onde ficam os postes (na linha do número 1 ao 5 do anel). A figura antiga mostrava os LEDs e confundia.
 - Manual A apontava para `girassom_gerbers_v0.4.1.zip`, que não existe: agora aponta para `girassom_gerbers_v0.4.0.zip` (a placa não mudou).
 - Ainda supostos no carregador: espessura da placa e altura do conector USB-C (centrado na largura).
@@ -44,7 +44,7 @@ Correções do manual B depois da primeira montagem de verdade.
 
 Ajustes para as peças que foram compradas.
 
-- **Energia:** o carregador agora é um step-up 2S USB-C (5 V para 8,4 V, 1 A), com trilhos para uma placa de 25 × 18 mm. O BMS é um 2S 20 A com balanceamento, de 48,4 × 20,1 mm: o bolso dele ficou mais comprido que a bateria, e a tampa da bateria e as torres acompanharam. O TP4056 e o balanceador 3S que o usuário tinha não servem para 2S e saíram do projeto.
+- **Energia:** o carregador agora é um step-up 2S USB-C (5 V para 8,4 V, 1 A), com trilhos para uma placa de 25 × 18 mm. O BMS é um 2S 20 A com balanceamento, de 48,4 × 20,1 mm: o bolso dele ficou mais comprido que a bateria, e a tampa da bateria e as torres acompanharam. O TP4056 e o balanceador 3S que eu tinha não servem para 2S e saíram do projeto.
 - **Fusível:** o PTC de 1,1 A foi trocado por fusível de vidro de 1 A em porta-fusível de fio. Há um berço novo no fundo da base, com duas selas e passagem para abraçadeira.
 - **Transistor:** BC337 no lugar do S8050. A placa não mudou: o BC337 entra girado 180°. Manuais e desenho do transistor atualizados.
 - Step-down confirmado: LM2596, módulo HW-411.

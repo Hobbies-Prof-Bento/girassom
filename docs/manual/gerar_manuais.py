@@ -149,7 +149,7 @@ def escreve(m, arquivo, outro):
               + barra("<button id='btn-imprimir' type='button'>Imprimir / salvar PDF</button>") + f"<main>{corpo}</main><script>{JS}</script></body></html>")
     open(os.path.join(SAIDA, arquivo), "w").write(embute(pagina))
     # versao para publicar como pagina (sem botao de imprimir, sem <html>)
-    frag = (f"<title>Girassom Manual {nome}</title><meta name='claude:viewport-fit-sides' content='cover'>{fontes}<style>{CSS}</style>"
+    frag = (f"<title>Girassom Manual {nome}</title>{fontes}<style>{CSS}</style>"
             f"<div class='v{m.v} raiz'>" + barra("") + f"<main>{corpo}</main></div><script>{JS}</script>")
     open(os.path.join(SAIDA, "_pagina_" + arquivo), "w").write(embute(frag))
     print("ok", arquivo, m.n, "passos", round(os.path.getsize(os.path.join(SAIDA, arquivo)) / 1e6, 1), "MB")

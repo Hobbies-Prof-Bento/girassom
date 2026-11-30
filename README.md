@@ -6,7 +6,24 @@ Brinquedo eletrônico de luz e som que cresce com a criança: 4 botões grandes 
 |---|---|---|
 | ![Render do Girassom](imagens/girassom-render.jpg) | ![Girassom montado](imagens/fotos/girassom-montado.jpg) | ![Girassom com as luzes acesas](imagens/fotos/girassom-luzes-acesas.jpg) |
 
-> **Versão 0.4.5, em desenvolvimento.** A versão com fios soldados (B) foi montada e funcionou; as correções dessa primeira montagem estão nas versões 0.4.3 a 0.4.5. A versão com placa de circuito (A) ainda não foi montada. Imprima as peças de teste antes das peças grandes. Não é um brinquedo certificado: use sempre com um adulto por perto.
+> **Versão 0.4.5: montado e funcionando.** A versão com fios soldados (B) foi montada e funciona; as correções dessa montagem estão nas versões 0.4.3 a 0.4.5. A versão com placa de circuito (A) ainda não foi montada. Imprima as peças de teste antes das peças grandes. Não é um brinquedo certificado: use sempre com um adulto por perto.
+
+## Vídeo
+
+[![Vídeo no YouTube: a montagem do Girassom e os jogos funcionando](imagens/video-montagem.jpg)](https://youtu.be/23Knp1JlwAQ)
+
+**[Fiz o presente de Natal da minha filha: um brinquedo de luz e som com ESP32 e impressão 3D](https://youtu.be/23Knp1JlwAQ)** (10 min). A montagem completa em timelapse, em dois dias de bancada, e os jogos funcionando no final.
+
+| Trecho | Começa em |
+|---|---|
+| A ideia: o presente de Natal | [00:00](https://youtu.be/23Knp1JlwAQ) |
+| Insertos e solda dos botões | [01:19](https://youtu.be/23Knp1JlwAQ?t=79) |
+| Fios, ESP32 e luzes | [02:40](https://youtu.be/23Knp1JlwAQ?t=160) |
+| Primeiro teste com tudo ligado | [03:24](https://youtu.be/23Knp1JlwAQ?t=204) |
+| Bateria, BMS e carregador | [05:14](https://youtu.be/23Knp1JlwAQ?t=314) |
+| Segundo dia: ligando na bateria | [05:48](https://youtu.be/23Knp1JlwAQ?t=348) |
+| Os jogos do Girassom | [06:54](https://youtu.be/23Knp1JlwAQ?t=414) |
+| O que eu mudaria no projeto | [09:00](https://youtu.be/23Knp1JlwAQ?t=540) |
 
 ## Como funciona
 
@@ -112,7 +129,7 @@ Depois de mudar qualquer medida: `bash cad/exportar.sh` e `python3 verificacao/c
 
 ## Limitações conhecidas
 
-- Só a versão B foi montada, uma vez, e funcionou. A versão A (placa de circuito) ainda não foi montada.
+- A versão B foi montada e funciona (veja o [vídeo](https://youtu.be/23Knp1JlwAQ)). A versão A (placa de circuito) ainda não foi montada.
 - O firmware foi compilado com o pacote ESP32 real (pioarduino, Arduino-ESP32 4.0.0) e também é testado contra um simulador em `firmware/teste/`.
 - A placa foi roteada por um script próprio. O DRC do KiCad dá zero erro elétrico e zero ligação faltando, mas vale abrir no KiCad e olhar antes de mandar fabricar.
 - Tempos e pesos de impressão são estimativas.
