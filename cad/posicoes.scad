@@ -1,5 +1,5 @@
 // GERADO por comum/geometria.py - nao edite a mao
-VERSAO = "0.4.4";
+VERSAO = "0.4.5";
 PLACA = [168, 120];
 R_PLACA = 8;
 BOTOES = [[-68, 42], [68, 42], [-68, -42], [68, -42]];

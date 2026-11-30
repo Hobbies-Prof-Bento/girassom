@@ -6,7 +6,7 @@ Brinquedo eletrônico de luz e som que cresce com a criança: 4 botões grandes 
 |---|---|---|
 | ![Render do Girassom](imagens/girassom-render.jpg) | ![Girassom montado](imagens/fotos/girassom-montado.jpg) | ![Girassom com as luzes acesas](imagens/fotos/girassom-luzes-acesas.jpg) |
 
-> **Versão 0.4.4, em desenvolvimento.** A versão com fios soldados (B) teve a primeira montagem, e as correções dessa montagem estão nas versões 0.4.3 e 0.4.4. A versão com placa de circuito (A) ainda não foi montada. Imprima as peças de teste antes das peças grandes. Não é um brinquedo certificado: use sempre com um adulto por perto.
+> **Versão 0.4.5, em desenvolvimento.** A versão com fios soldados (B) foi montada e funcionou; as correções dessa primeira montagem estão nas versões 0.4.3 a 0.4.5. A versão com placa de circuito (A) ainda não foi montada. Imprima as peças de teste antes das peças grandes. Não é um brinquedo certificado: use sempre com um adulto por perto.
 
 ## Como funciona
 
@@ -45,11 +45,20 @@ Escolha **uma** das duas versões de eletrônica e abra o manual dela. Cada manu
 | **A, placa de circuito** | [manual_A_placa.html](docs/manual/html/manual_A_placa.html) | [manual_A_placa.pdf](docs/manual/manual_A_placa.pdf) |
 | **B, fios soldados** | [manual_B_fios.html](docs/manual/html/manual_B_fios.html) | [manual_B_fios.pdf](docs/manual/manual_B_fios.pdf) |
 
+**Brinquedo pronto?** O manual de uso, para quem cuida da criança (ligar, carregar, jogos, menu dos pais, limpeza, problemas), está em [manual_uso.pdf](docs/manual/manual_uso.pdf) e [manual_uso.html](docs/manual/html/manual_uso.html).
+
 Os HTML funcionam sozinhos (as figuras estão embutidas) e guardam no navegador os passos marcados como feitos.
 
 1. Meça os seus componentes e compare com a tabela "Meça os seus componentes" do manual.
 2. Imprima `cad/3mf/placa0_teste.3mf` e siga a parte "Peça de teste" do manual: seis testes conferem os encaixes.
 3. Só então imprima a tampa e a base.
+
+Firmware pronto para gravar: `firmware/bin/girassom_v0.4.2_merged.bin` (instruções em `firmware/bin/LEIA-ME.md`).
+
+## O que mudou na v0.4.5
+
+- Manual B: passo do buzzer com desenho grande mostrando onde vai o diodo (faixa preta na perna + do buzzer).
+- Manual de uso novo, para quem cuida da criança.
 
 ## O que mudou na v0.4.4
 
@@ -67,13 +76,14 @@ Histórico completo em `CHANGELOG.md`.
 
 | Pasta | Conteúdo |
 |---|---|
-| `docs/manual/` | Os dois manuais (HTML e PDF) e os scripts que os geram |
+| `docs/manual/` | Os manuais de montagem A e B e o manual de uso (HTML e PDF), e os scripts que os geram |
 | `docs/` | Segurança, lista de materiais (`bom.csv`) e firmware |
 | `cad/` | Modelo paramétrico OpenSCAD, STL (`stl/`) e placas de impressão 3MF (`3mf/`) |
 | `laser/` | Anel e discos de acrílico em SVG e DXF |
 | `pcb/` | Placa KiCad 7, Gerbers (`girassom_gerbers_v0.4.0.zip`, sem mudança desde então), furação, DRC e mapa de pinos |
 | `eletrica/` | Esquema elétrico em SVG e PDF |
-| `firmware/` | Código (PlatformIO e Arduino IDE) e simulador de teste |
+| `firmware/` | Código (PlatformIO e Arduino IDE), simulador de teste e `.bin` pronto (`bin/`) |
+| `apresentacao/` | Apresentação do projeto (HTML e PDF) |
 | `verificacao/` | Conferência de encaixe e relatórios (acrílico de 3 mm e de 2 mm) |
 | `comum/` | `geometria.py`: posições usadas pelo CAD, pela placa e pelo laser |
 
@@ -102,8 +112,8 @@ Depois de mudar qualquer medida: `bash cad/exportar.sh` e `python3 verificacao/c
 
 ## Limitações conhecidas
 
-- Só a versão B foi montada, uma vez. A versão A (placa de circuito) ainda não foi montada.
-- O firmware ainda não foi compilado com o pacote ESP32 real. Foi compilado e testado contra um simulador em `firmware/teste/`.
+- Só a versão B foi montada, uma vez, e funcionou. A versão A (placa de circuito) ainda não foi montada.
+- O firmware foi compilado com o pacote ESP32 real (pioarduino, Arduino-ESP32 4.0.0) e também é testado contra um simulador em `firmware/teste/`.
 - A placa foi roteada por um script próprio. O DRC do KiCad dá zero erro elétrico e zero ligação faltando, mas vale abrir no KiCad e olhar antes de mandar fabricar.
 - Tempos e pesos de impressão são estimativas.
 

@@ -148,6 +148,10 @@ def escreve(m, arquivo, outro):
               f"<title>Girassom: manual {m.v}</title>{fontes}<style>{CSS}</style></head><body class='v{m.v}'>"
               + barra("<button id='btn-imprimir' type='button'>Imprimir / salvar PDF</button>") + f"<main>{corpo}</main><script>{JS}</script></body></html>")
     open(os.path.join(SAIDA, arquivo), "w").write(embute(pagina))
+    # versao para publicar como pagina (sem botao de imprimir, sem <html>)
+    frag = (f"<title>Girassom Manual {nome}</title><meta name='claude:viewport-fit-sides' content='cover'>{fontes}<style>{CSS}</style>"
+            f"<div class='v{m.v} raiz'>" + barra("") + f"<main>{corpo}</main></div><script>{JS}</script>")
+    open(os.path.join(SAIDA, "_pagina_" + arquivo), "w").write(embute(frag))
     print("ok", arquivo, m.n, "passos", round(os.path.getsize(os.path.join(SAIDA, arquivo)) / 1e6, 1), "MB")
 
 # =====================================================================================================================
@@ -394,9 +398,14 @@ def monta(v):
                 faca=["Da perna <b>longa</b> de cada LED do anel sai um fio até o ESP32. Os números 1 a 8 estão em relevo no chassi."],
                 extra=tabela(["LED do anel", "1", "2", "3", "4", "5", "6", "7", "8"], [("Pino do ESP32", "D23", "D22", "D21", "D19", "D18", "D5", "TX2", "RX2")]),
                 dica="TX2 e RX2 são os pinos GPIO17 e GPIO16.")
-        m.passo("Buzzer e transistor", [S(D.mapa_solda("buzzer"), classe="mapa-largo"), S(D.transistor(), classe="peq")], precisa=[("1×", "transistor BC337"), ("1×", "diodo 1N4148"), ("1×", "1 kΩ e 100 Ω")],
-                faca=["+ do buzzer: resistor de 100 Ω e fio até o pino <b>VIN</b> (5 V).", "− do buzzer: no <b>coletor</b> (C) do transistor.", "<b>Base</b> (B): resistor de 1 kΩ e fio até o pino <b>D25</b>.",
-                      "<b>Emissor</b> (E): no fio preto (GND).", "Diodo em paralelo com o buzzer, com a faixa preta no lado +.", "Envolva o transistor em termo-retrátil e prenda com uma gota de cola quente."])
+        m.passo("Buzzer e transistor", [S(D.buzzer_zoom(), classe="mapa-largo", leg="As peças pequenas do som, ampliadas. Os números batem com a lista ao lado."), S(D.mapa_solda("buzzer"), classe="mapa-largo", leg="Onde ficam os pinos VIN, D25 e GND no ESP32.")],
+                precisa=[("1×", "buzzer (tem + e − marcados)"), ("1×", "transistor BC337 (pecinha preta de 3 pernas)"), ("1×", "diodo 1N4148 (pecinha de vidro laranja com uma faixa preta numa ponta)"), ("1×", "resistor 1 kΩ"), ("1×", "resistor 100 Ω")],
+                faca=["<b>1</b> Perna <b>+</b> do buzzer: solde o resistor de 100 Ω e, na outra ponta dele, o fio até o pino <b>VIN</b> (5 V).",
+                      "<b>2</b> Perna <b>−</b> do buzzer: fio até a perna <b>C</b> do transistor. Com a face lisa virada para você e as pernas para baixo, a ordem é C, B, E da esquerda para a direita.",
+                      "<b>3</b> Perna <b>B</b> (meio): resistor de 1 kΩ e, depois dele, o fio até o pino <b>D25</b>.",
+                      "<b>4</b> Perna <b>E</b>: no fio preto (GND).",
+                      "<b>5</b> <b>Diodo</b>: uma perna dele em cada perna do buzzer, encostado no buzzer. A ponta com a <b>faixa preta</b> vai na perna <b>+</b>; a ponta sem faixa vai na perna <b>−</b>. Ele protege o transistor. Se ficar ao contrário, o som não funciona.",
+                      "Envolva o transistor em termo-retrátil e prenda com uma gota de cola quente."])
         m.passo("Cabo de energia e medidor da bateria", [S(D.energia_zoom(), classe="mapa-largo", leg="Só a fileira de pinos que começa em VIN, ampliada. Os números batem com a lista ao lado.")],
                 precisa=[("1×", "conector de 3 vias com fios (vermelho 5 V, preto GND, laranja BAT), 15 cm"), ("1×", "resistor 100 kΩ"), ("1×", "resistor 22 kΩ"), ("1×", "capacitor cerâmico 100 nF"), ("1×", "capacitor 100 µF (opcional)"), ("", "um pedaço de fio preto")],
                 faca=["<b>Vermelho</b> do cabo (5 V) no pino <b>VIN</b>.",
@@ -422,7 +431,7 @@ def monta(v):
             faca=["Abra <code>firmware/arduino/girassom/girassom.ino</code>.", "Em Ferramentas, Placa, escolha <b>DOIT ESP32 DEVKIT V1</b> e a porta do cabo.", "Clique em Carregar. Se parar em “Connecting...”, segure o botão BOOT do ESP32 até começar."
                   + (" Na versão A o ESP32 pode ser gravado fora da placa." if A else "")],
             confira=["Ao terminar, o brinquedo toca uma melodia curta e acende o anel."],
-            dica="O programa foi testado em simulador, não em um ESP32 de verdade. Se a compilação acusar algum erro, abra uma issue no repositório.")
+            dica="O programa foi testado em simulador, não em um ESP32 de verdade. Se a compilação acusar algum erro, me mande a mensagem.")
     m.passo("Teste de bancada", [],
             faca=[("Encaixe o ESP32 no soquete da placa, " if A else "Com o chassi ainda na mesa, ") + "ligue o cabo USB no computador.", "Aperte cada chave com o dedo: os dois LEDs daquele botão acendem e toca uma nota.",
                   "Gire o encoder: a luz anda pelo anel nos dois sentidos. Aperte o encoder: ele responde."],

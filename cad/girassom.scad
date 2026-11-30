@@ -1,6 +1,6 @@
 // =====================================================================
 // GIRASSOM - brinquedo de luzes e sons que cresce com a crianca
-// Modelo v0.4.4 (veja CHANGELOG.md). OpenSCAD 2021.01+. Unidades: mm.
+// Modelo v0.4.5 (veja CHANGELOG.md). OpenSCAD 2021.01+. Unidades: mm.
 //
 // Uso:  openscad -D 'parte="tampa"' -o tampa.stl girassom.scad
 //
@@ -86,7 +86,7 @@ REB_PERNAS  = 1.8;    // versao com fios: rebaixo por baixo do chassi nas pernas
 /* [Energia - SUPOSICOES] */
 BAT       = [80, 42, 22];     // espaco interno para o pack 2S 18650 (~70 x 38 x 20) + espuma
 BAT_C     = [0, 39];
-BMS_L     = 22.0;             // largura INTERNA do bolso do BMS 2S 20 A: placa de 20 mm (confirmada, 48 x 20) + ~1 mm de folga de cada lado
+BMS_L     = 22.0;             // largura INTERNA do bolso do BMS 2S 20 A: placa de 20 mm (confirmada pelo usuario, 48 x 20) + ~1 mm de folga de cada lado
 BMS_Y     = 50.0;             // comprimento INTERNO do bolso: placa de 48 mm + ~1 mm de folga de cada lado (a v0.4.0 tinha 23,6 x 42, curto demais)
 STEP      = [43.5, 21.5, 14]; // step-down LM2596 (para MP1584 use [22.5, 17.5, 5])
 STEP_C    = [-66, -43];

@@ -4,7 +4,7 @@
 - PlatformIO: `firmware/platformio.ini` e `firmware/src/main.cpp` (os dois arquivos de código são idênticos).
 - Se travar em "Connecting...", segure o botão BOOT do ESP32 até começar.
 
-**Aviso:** o código ainda não foi compilado para o chip real. Ele foi compilado e exercitado em um simulador (`bash firmware/teste/rodar.sh`) que aperta botões, gira o encoder e confere LEDs, sons, menu, sono e bateria. Se a primeira compilação real acusar algum erro, abra uma issue no repositório.
+**Aviso:** neste ambiente não foi possível baixar o pacote ESP32, então o código não foi compilado para o chip real. Foi compilado e exercitado em um simulador (`bash firmware/teste/rodar.sh`) que aperta botões, gira o encoder e confere LEDs, sons, menu, sono e bateria. Se a primeira compilação real acusar algum erro, me mande a mensagem.
 
 ## As 8 fases
 

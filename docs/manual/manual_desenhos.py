@@ -280,7 +280,6 @@ def mapa_solda(grupo):
         e += fio([(q[0], q[1] + 3.4), Pb((-20, 30)), Pb((0.0, 20)), Pb(PIN["D25"])], ROXO, 0.9) + res(Pb((-20, 30)), Pb((0, 20)), "1k")
         e += fio([(q[0] + 2.2, q[1] - 2.4), Pb((-32, 44)), Pb((-34, 33.5))], PRETO, 0.9) + rot(Pb((-34, 33.5))[0] + 1.5, Pb((-34, 33.5))[1] + 3.2, "ao fio preto (GND)", 2.2, PRETO, "start")
         e += rot(q[0] - 6, q[1] - 5, "C", 2.2, AZUL) + rot(q[0], q[1] + 8, "B", 2.2, ROXO) + rot(q[0] + 7, q[1] - 4, "E", 2.2, PRETO)
-        e += fio([(bp[0], bp[1] - 2), (bp[0], bp[1] - 9), (bn[0], bn[1] - 9), (bn[0], bn[1] - 2)], "#6B7280", 0.7) + rot((bp[0] + bn[0]) / 2, bp[1] - 10.5, "diodo 1N4148 (faixa no lado +)", 2.2, "#374151")
         e += rot(bp[0] + 3, bp[1] + 0.8, "+", 3.2, VERM)
     if grupo == "energia":
         c0 = Pb((0, -56))
@@ -341,3 +340,46 @@ def energia_zoom():
         c += bolinha(x, y, n, 3.4, "#111827")
     c += rot(X["EN"] + 36, 129, "desenho ampliado, fora de escala", 2.8, "#6B7280", "end", 500)
     return svg((0, -16, X["EN"] + 40, 148), c)
+
+# ================================================================== VERSAO B: passo do buzzer (ampliado, fora de escala)
+def buzzer_zoom():
+    """buzzer visto pelo lado das pernas, com o diodo entre as duas pernas, o transistor e os resistores"""
+    c = ""
+    bx, by = 60, 52                                     # centro do buzzer
+    pp, pn = (bx - 14, by), (bx + 14, by)               # perna + e perna -
+    c += f'<circle cx="{bx}" cy="{by}" r="26" fill="#1F2937"/>' + rot(bx, by - 17, "BUZZER", 4.4, "#fff", peso=800) + rot(bx, by - 12, "visto pelo lado das pernas", 2.8, "#D1D5DB", peso=500)
+    c += f'<circle cx="{pp[0]}" cy="{pp[1]}" r="2.6" fill="#E5E7EB" stroke="#111" stroke-width="0.4"/><circle cx="{pn[0]}" cy="{pn[1]}" r="2.6" fill="#E5E7EB" stroke="#111" stroke-width="0.4"/>'
+    c += rot(pp[0], pp[1] - 4.5, "+", 6, "#F87171", peso=900) + rot(pn[0], pn[1] - 4.5, "−", 6, "#E5E7EB", peso=900)
+    # diodo: corpo de vidro laranja com faixa preta do lado +
+    dy = by + 20
+    c += fio([pp, (pp[0], dy)], "#9CA3AF", 0.9) + fio([pn, (pn[0], dy)], "#9CA3AF", 0.9)
+    c += f'<rect x="{pp[0] + 5}" y="{dy - 3.2}" width="{pn[0] - pp[0] - 10}" height="6.4" rx="3" fill="#FDBA74" stroke="#9A3412" stroke-width="0.5"/>'
+    c += f'<rect x="{pp[0] + 6.5}" y="{dy - 3.2}" width="3.2" height="6.4" fill="#111827"/>'
+    c += fio([(pp[0], dy), (pp[0] + 5, dy)], "#9CA3AF", 0.9) + fio([(pn[0] - 5, dy), (pn[0], dy)], "#9CA3AF", 0.9)
+    c += ponto(pp[0], dy, "#111827", 1.4) + ponto(pn[0], dy, "#111827", 1.4)
+    c += rot(bx + 2, dy + 11, "diodo 1N4148: faixa PRETA no lado +", 3.6, "#9A3412", peso=800)
+    # + do buzzer -> 100 ohm -> VIN
+    x100 = 6
+    c += fio([pp, (pp[0] - 8, pp[1] - 14), (x100 + 8, pp[1] - 14)], "#9CA3AF", 0.9)
+    c += (f'<rect x="{x100 + 8 - 13}" y="{pp[1] - 14 - 2.2}" width="12" height="4.4" rx="1.8" fill="#FDE68A" stroke="#92400E" stroke-width="0.4"/>'
+          + rot(x100 + 1, pp[1] - 19, "100 Ω", 3.6, "#92400E", peso=800))
+    c += fio([(x100 - 5, pp[1] - 14), (x100 - 5, 6), (x100 + 50, 6)], VERM, 1.5) + rot(x100 + 52, 7.3, "fio até o pino VIN (5 V)", 3.6, VERM, "start", 800)
+    # transistor BC337 (face lisa para voce): C B E
+    tx, ty = 150, 40
+    c += f'<path d="M {tx - 14},{ty} a 14,14 0 0 1 28,0 z" fill="#111827"/>' + rot(tx, ty - 5, "BC337", 3.8, "#fff", peso=800) + rot(tx, ty - 1.2, "face lisa", 2.4, "#D1D5DB", peso=500)
+    pinos = {"C": tx - 8, "B": tx, "E": tx + 8}
+    for n, x in pinos.items():
+        c += fio([(x, ty), (x, ty + 16)], "#9CA3AF", 1.0) + f'<text x="{x}" y="{ty + 8}" font-size="5" text-anchor="middle" fill="{VERDE}" font-weight="900" stroke="#fff" stroke-width="1.2" paint-order="stroke">{n}</text>'
+    # - do buzzer -> coletor
+    c += fio([pn, (pn[0] + 10, pn[1]), (pn[0] + 10, ty + 30), (pinos["C"], ty + 30), (pinos["C"], ty + 16)], AZUL, 1.5)
+    # base -> 1k -> D25
+    c += fio([(pinos["B"], ty + 16), (pinos["B"], ty + 40)], "#9CA3AF", 0.9)
+    c += f'<rect x="{pinos["B"] - 2.2}" y="{ty + 40}" width="4.4" height="12" rx="1.8" fill="#FDE68A" stroke="#92400E" stroke-width="0.4"/>' + rot(pinos["B"] - 4, ty + 48, "1 kΩ", 3.6, "#92400E", "end", 800)
+    c += fio([(pinos["B"], ty + 52), (pinos["B"], ty + 62), (pinos["B"] + 6, ty + 62)], ROXO, 1.5) + rot(pinos["B"] + 8, ty + 63.3, "fio até o pino D25", 3.6, ROXO, "start", 800)
+    # emissor -> GND
+    c += fio([(pinos["E"], ty + 16), (pinos["E"], ty + 28), (pinos["E"] + 14, ty + 28)], PRETO, 1.5) + rot(pinos["E"] + 16, ty + 29.3, "fio preto (GND)", 3.6, PRETO, "start", 800)
+    # numeros que batem com o texto
+    for n, (x, y) in [(1, (x100 + 14, pp[1] - 23)), (2, (pn[0] + 16, pn[1] + 18)), (3, (pinos["B"] + 8, ty + 46)), (4, (pinos["E"] + 22, ty + 20)), (5, (bx - 30, dy + 4))]:
+        c += bolinha(x, y, n, 3.4, "#111827")
+    c += rot(205, 112, "desenho ampliado, fora de escala", 2.8, "#6B7280", "end", 500)
+    return svg((-4, -2, 212, 112), c)

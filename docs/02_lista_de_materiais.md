@@ -1,4 +1,4 @@
-# Lista de materiais (v0.4.4)
+# Lista de materiais (v0.4.5)
 
 A coluna "Situação" diz se você já tem a peça ou onde ela vai ser comprada. A mesma lista está em `bom.csv`, e os manuais trazem a lista de cada versão. Medidas marcadas como suposição no `cad/girassom.scad` (BMS, porta-fusível) vieram dos anúncios; o carregador já foi medido (38 × 18 mm): meça as peças quando chegarem, antes de imprimir a base.
 
@@ -38,10 +38,10 @@ A coluna "Situação" diz se você já tem a peça ou onde ela vai ser comprada.
 | Pack 2S de 18650 soldado a ponto | 1 |  | nunca soldar direto na celula | sim |
 | BMS 2S 20 A com balanceamento | 1 |  | Mercado Livre MLBU3251135664 (no carrinho) | comprar ML |
 | Carregador step-up 2S USB-C 5 V para 8,4 V 1 A | 1 |  | Mercado Livre MLBU3212975069; placa medida 38 × 18 mm | comprar ML |
-| Step-down LM2596 ajustavel HW-411 | 1 |  | modulo HW-411; ajustar para 5.0 V | sim |
+| Step-down LM2596 ajustavel HW-411 | 1 |  | modulo HW-411 do usuario; ajustar para 5.0 V | sim |
 | Fusivel de vidro 1 A 5x20 + porta-fusivel de meio de fio | 1 |  | Ryndack nao tem PTC; 2 fusiveis (1 reserva); logo depois do BMS; precisa de lugar na base | comprar Ryndack |
 | Chave gangorra KCD1-101 preta | 1 |  |  | comprar Ryndack |
-| Modulo TP4056 micro-USB | 0 |  | nao usado: so carrega 1 celula; fica guardado | sim |
+| Modulo TP4056 micro-USB do usuario | 0 |  | nao usado: so carrega 1 celula; fica guardado | sim |
 
 ## Mecânica e consumíveis
 

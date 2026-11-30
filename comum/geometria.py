@@ -7,7 +7,7 @@ Uso:  python3 comum/geometria.py     -> regrava cad/posicoes.scad
 """
 import math, os
 
-VERSAO = "0.4.4"
+VERSAO = "0.4.5"
 DATA = "2026-11-22"
 
 # ---- placa (PCB) / chassi impresso: mesmo contorno e mesmos furos ----

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Girassom</title>
+<style>
+@page { size: 1080px 1350px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --sol:#F6B91A; --sol2:#FFE7A3; --rosa:#E89AAE; --tinta:#2B2420; --cinza:#6B615A; --fundo:#FFF8EC; --card:#f8f8f8; --verde:#3E9B5A; --azul:#2F6FD6; --verm:#E0464A; }
+body { font-family: Inter, sans-serif; color: var(--tinta); background: var(--fundo); }
+.pg { width:1080px; height:1350px; padding:72px 72px 60px; position:relative; overflow:hidden; page-break-after:always; background:var(--fundo); display:flex; flex-direction:column; }
+.pg:last-child { page-break-after:auto; }
+.num { position:absolute; bottom:34px; right:72px; font-size:22px; color:#B5A898; font-weight:600; }
+.marca { position:absolute; bottom:34px; left:72px; font-size:22px; color:#B5A898; font-weight:700; letter-spacing:.5px; }
+.marca b { color: var(--sol); }
+h1 { font-family:"Inter Display", Inter, sans-serif; font-weight:800; font-size:76px; line-height:1.02; letter-spacing:-1.5px; }
+h2 { font-family:"Inter Display", Inter, sans-serif; font-weight:800; font-size:62px; line-height:1.05; letter-spacing:-1px; margin-bottom:18px; }
+.lead { font-size:32px; line-height:1.38; color:var(--cinza); }
+.img { background:var(--card); border-radius:36px; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+.img img { width:100%; display:block; }
+.tag { align-self:flex-start; display:inline-block; background:var(--sol2); color:#7A5400; font-weight:700; font-size:24px; padding:10px 22px; border-radius:99px; margin-bottom:26px; }
+
+/* capa */
+.capa { background: radial-gradient(circle at 85% 8%, #FFE08A 0, #FFE08A 150px, transparent 151px), var(--fundo); }
+.capa h1 { font-size:132px; letter-spacing:-4px; margin-top:6px; }
+.capa h1 span { color:var(--sol); }
+.capa .lead { font-size:38px; margin-top:20px; max-width:860px; }
+.capa .img { margin-top:46px; flex:1; }
+.capa .img img { width:108%; }
+.pills { display:flex; gap:14px; flex-wrap:wrap; margin-top:30px; }
+.pill { background:#fff; border:3px solid #F1E3C8; border-radius:99px; padding:10px 16px; font-size:22px; font-weight:600; }
+
+/* como funciona */
+.fig { position:relative; margin-top:16px; }
+.fig .img img { width:100%; }
+.mk { position:absolute; width:54px; height:54px; border-radius:50%; background:var(--tinta); color:#fff; font-weight:800; font-size:28px; display:flex; align-items:center; justify-content:center; border:5px solid #fff; box-shadow:0 4px 12px rgba(0,0,0,.2); }
+.mini .mn { width:44px; height:44px; border-radius:50%; background:var(--tinta); color:#fff; font-weight:800; font-size:24px; display:flex; align-items:center; justify-content:center; margin-bottom:14px; }
+.grid3 + .grid3 { margin-top:0; }
+.call { position:absolute; background:#fff; border-radius:22px; padding:16px 22px; font-size:26px; font-weight:700; box-shadow:0 6px 18px rgba(60,40,10,.12); line-height:1.25; }
+.call small { display:block; font-weight:500; color:var(--cinza); font-size:21px; margin-top:4px; }
+.call::before { content:""; position:absolute; width:16px; height:16px; border-radius:50%; background:var(--sol); border:4px solid #fff; box-shadow:0 0 0 2px var(--sol); }
+.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:22px; }
+.grid3.ult { margin-bottom:50px; margin-top:16px; }
+.pg .grid3 .mini { padding:18px 20px; font-size:23px; }
+.pg .grid3 .mini b { font-size:26px; display:flex; align-items:center; gap:12px; }
+.pg .grid3 .mini .mn, .pg .grid3 .mini .dot { display:none; }
+.pg .grid3 .mini b i { flex:none; width:38px; height:38px; border-radius:50%; font-style:normal; color:#fff; font-size:21px; display:flex; align-items:center; justify-content:center; background:var(--tinta); }
+.mini { background:#fff; border-radius:26px; padding:26px 24px; font-size:25px; line-height:1.3; border:3px solid #F1E3C8; }
+.mini b { display:block; font-size:28px; margin-bottom:6px; }
+.dot { width:44px; height:44px; border-radius:50%; margin-bottom:14px; }
+
+/* jogos */
+.jogos { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:20px; }
+.jogo { background:#fff; border-radius:28px; padding:24px 26px 24px 26px; display:flex; gap:20px; align-items:flex-start; border:3px solid #F1E3C8; min-height:178px; }
+.jogo .n { flex:none; width:64px; height:64px; border-radius:50%; color:#fff; font-weight:800; font-size:32px; display:flex; align-items:center; justify-content:center; }
+.jogo h3 { font-size:31px; font-weight:800; line-height:1.1; }
+.jogo .idade { font-size:21px; font-weight:700; color:#9B6B00; background:var(--sol2); display:inline-block; padding:3px 12px; border-radius:99px; margin:8px 0 8px; }
+.jogo p { font-size:23px; line-height:1.3; color:var(--cinza); }
+.nota { margin-top:26px; font-size:25px; line-height:1.4; color:var(--cinza); background:#fff; border-radius:24px; padding:22px 28px; border-left:10px solid var(--sol); }
+
+/* por dentro */
+.duas { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:18px; }
+.cap { font-size:25px; line-height:1.35; margin-top:14px; color:var(--cinza); }
+.cap b { color:var(--tinta); }
+.botao { display:grid; grid-template-columns:380px 1fr; gap:34px; align-items:center; margin-top:34px; background:#fff; border-radius:36px; padding:28px; border:3px solid #F1E3C8; }
+.botao h3 { font-size:36px; font-weight:800; margin-bottom:14px; }
+.botao ol { list-style:none; counter-reset:c; }
+.botao li { counter-increment:c; font-size:25px; line-height:1.3; margin:10px 0; padding-left:50px; position:relative; }
+.botao li::before { content:counter(c); position:absolute; left:0; top:-2px; width:36px; height:36px; border-radius:50%; background:var(--sol); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:21px; }
+
+/* seguranca */
+.lista { margin-top:24px; display:flex; flex-direction:column; gap:16px; }
+.item { display:flex; gap:22px; align-items:flex-start; background:#fff; border-radius:26px; padding:22px 26px; border:3px solid #F1E3C8; }
+.ic { flex:none; width:60px; height:60px; border-radius:18px; background:#E5F4EA; color:var(--verde); font-weight:900; font-size:34px; display:flex; align-items:center; justify-content:center; }
+.item b { display:block; font-size:29px; margin-bottom:4px; }
+.item span { font-size:24px; line-height:1.32; color:var(--cinza); }
+.alerta { margin-top:auto; margin-bottom:40px; background:#FFE9E3; color:#8A2D17; border-radius:26px; padding:24px 30px; font-size:26px; line-height:1.38; font-weight:600; }
+
+/* feito */
+.etapas { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:20px; }
+.etapa { background:#fff; border-radius:28px; padding:26px; border:3px solid #F1E3C8; }
+.etapa .k { font-size:22px; font-weight:800; color:var(--sol); letter-spacing:1px; }
+.etapa b { display:block; font-size:30px; margin:6px 0 8px; }
+.etapa span { font-size:23px; line-height:1.32; color:var(--cinza); }
+.status { margin-top:28px; background:var(--tinta); color:#fff; border-radius:32px; padding:34px 38px; }
+.status h3 { font-size:36px; margin-bottom:16px; color:var(--sol); }
+.status ul { list-style:none; }
+.status li { font-size:26px; line-height:1.35; margin:10px 0; padding-left:40px; position:relative; }
+.status li::before { position:absolute; left:0; font-weight:900; }
+.status li.ok::before { content:"✓"; color:#7FD49A; }
+.status li.vai::before { content:"…"; color:var(--sol); }
+.fim { margin-top:auto; margin-bottom:40px; text-align:center; font-size:34px; font-weight:800; }
+.fim span { color:var(--sol); }
+</style></head><body>
+
+<!-- 1 CAPA -->
+<section class="pg capa">
+  <div class="tag">Projeto feito em casa</div>
+  <h1>Gira<span>ssom</span></h1>
+  <p class="lead">Um brinquedo de <b style="color:var(--tinta)">luz e som</b> que cresce junto com a criança: dos 10 meses aos 5 anos ou mais.</p>
+  <div class="img"><img src="img/capa.jpg"></div>
+  <div class="pills"><div class="pill">4 botões que acendem</div><div class="pill">giratório com 8 luzes</div><div class="pill">8 jogos</div><div class="pill">carrega por USB-C</div></div>
+  <div class="num">1/6</div>
+</section>
+
+<!-- 2 COMO FUNCIONA -->
+<section class="pg">
+  <h2>Como funciona</h2>
+  <p class="lead">Uma caixinha de 20 × 15 cm, feita para mãos pequenas. Apertou, acende e toca.</p>
+  <div class="fig" style="width:860px; margin:10px auto 0;">
+    <div class="img"><img src="img/capa.jpg"></div>
+    <div class="mk" style="left:313px; top:41px;">1</div>
+    <div class="mk" style="left:404px; top:119px;">2</div>
+    <div class="mk" style="left:538px; top:74px;">3</div>
+  </div>
+  <div class="grid3">
+    <div class="mini"><div class="mn">1</div><b><i>1</i>4 botões grandes</b>cada um acende na sua cor</div>
+    <div class="mini"><div class="mn">2</div><b><i>2</i>Giratório</b>no centro, com um anel de 8 luzes</div>
+    <div class="mini"><div class="mn">3</div><b><i>3</i>Som baixinho</b>sai por furinhos na tampa</div>
+  </div>
+  <div class="grid3 ult">
+    <div class="mini"><div class="dot" style="background:var(--verde)"></div><b><i style="background:var(--verde)"></i>Bateria</b>recarregável, com cabo USB-C de celular</div>
+    <div class="mini"><div class="dot" style="background:var(--azul)"></div><b><i style="background:var(--azul)"></i>Dorme sozinho</b>depois de 3 minutos sem brincar</div>
+    <div class="mini"><div class="dot" style="background:var(--verm)"></div><b><i style="background:var(--verm)"></i>Menu dos pais</b>escolhe o jogo e o volume, com combinação secreta</div>
+  </div>
+  <div class="marca"><b>●</b> Girassom</div><div class="num">2/6</div>
+</section>
+
+<!-- 3 JOGOS -->
+<section class="pg">
+  <h2>8 jogos, uma idade de cada vez</h2>
+  <p class="lead">Começa no jogo mais simples. Quando a criança cresce, os pais liberam o próximo.</p>
+  <div class="jogos">
+    <div class="jogo"><div class="n" style="background:var(--verm)">1</div><div><h3>Toca e Brilha</h3><div class="idade">10 meses +</div><p>Tudo responde com luz e som. Sem regra, só descoberta.</p></div></div>
+    <div class="jogo"><div class="n" style="background:var(--sol)">2</div><div><h3>Cadê a Luz?</h3><div class="idade">18 meses +</div><p>Achar e apertar o botão que está aceso.</p></div></div>
+    <div class="jogo"><div class="n" style="background:var(--verde)">3</div><div><h3>Pianinho</h3><div class="idade">2 anos +</div><p>A luz mostra a próxima nota de 3 músicas.</p></div></div>
+    <div class="jogo"><div class="n" style="background:var(--azul)">4</div><div><h3>Memória</h3><div class="idade">3 anos +</div><p>Repetir a sequência de luzes, que vai crescendo.</p></div></div>
+    <div class="jogo"><div class="n" style="background:var(--verm)">5</div><div><h3>Pega-Luz</h3><div class="idade">4 anos +</div><p>Reflexo: apertar antes de apagar. 3 vidas.</p></div></div>
+    <div class="jogo"><div class="n" style="background:var(--sol)">6</div><div><h3>Roleta</h3><div class="idade">4 anos +</div><p>Parar a luz que gira bem em cima do alvo.</p></div></div>
+    <div class="jogo"><div class="n" style="background:var(--verde)">7</div><div><h3>Contar</h3><div class="idade">4 anos +</div><p>Apertar tantas vezes quantas luzes estão acesas.</p></div></div>
+    <div class="jogo"><div class="n" style="background:var(--azul)">8</div><div><h3>Cofre</h3><div class="idade">5 anos +</div><p>Descobrir o segredo girando, pelo som e pela luz.</p></div></div>
+  </div>
+  <div class="nota">Os pais escolhem o jogo num menu secreto. Se quiserem, deixam a criança maior trocar de jogo sozinha.</div>
+  <div class="marca"><b>●</b> Girassom</div><div class="num">3/6</div>
+</section>
+
+<!-- 4 POR DENTRO -->
+<section class="pg">
+  <h2>Por dentro</h2>
+  <p class="lead">A caixa abre em duas partes. Cada peça eletrônica tem o seu lugar certinho.</p>
+  <div class="duas">
+    <div><div class="img"><img src="img/l_botoes.jpg"></div><p class="cap"><b>Em cima:</b> os botões, as luzes e o "cérebro", um pequeno computador (ESP32) com os jogos.</p></div>
+    <div><div class="img"><img src="img/b_pronta.jpg"></div><p class="cap"><b>Embaixo:</b> a bateria, trancada atrás de uma tampa parafusada, e o carregador.</p></div>
+  </div>
+  <div class="botao">
+    <div class="img"><img src="img/p_botao_montado.jpg"></div>
+    <div><h3>Cada botão tem 3 peças</h3>
+      <ol><li>Aro colorido, impresso em 3D</li><li>Disco de acrílico leitoso, por onde a luz sai</li><li>Miolo que apoia o disco e aperta a chave</li></ol>
+      <p class="cap" style="margin-top:8px">Embaixo de cada botão, 2 luzinhas (LEDs). Sem cola.</p></div>
+  </div>
+  <div class="marca"><b>●</b> Girassom</div><div class="num">4/6</div>
+</section>
+
+<!-- 5 SEGURANÇA -->
+<section class="pg">
+  <h2>Segurança em primeiro lugar</h2>
+  <p class="lead">Pensado desde o começo para quem ainda leva tudo à boca.</p>
+  <div class="lista">
+    <div class="item"><div class="ic">✓</div><div><b>Nenhuma peça pequena solta</b><span>Botões e giratório ficam presos por dentro e só saem abrindo a caixa. Todos são maiores que o teste de "peça que engasga".</span></div></div>
+    <div class="item"><div class="ic">✓</div><div><b>Bateria trancada duas vezes</b><span>6 parafusos por baixo e mais uma tampa interna. Tem proteção da bateria e fusível.</span></div></div>
+    <div class="item"><div class="ic">✓</div><div><b>Volume e brilho limitados</b><span>O programa não deixa passar de um teto de som e de luz.</span></div></div>
+    <div class="item"><div class="ic">✓</div><div><b>Sem quinas</b><span>Cantos bem arredondados e bordas chanfradas. Folga pequena nos botões para não prender dedinho.</span></div></div>
+    <div class="item"><div class="ic">✓</div><div><b>Testes antes de entregar</b><span>10 quedas de 1 metro, puxão de 9 kg em cada botão, medição do som e da temperatura.</span></div></div>
+  </div>
+  <div class="alerta">É um projeto caseiro, não um brinquedo certificado. Uso sempre com um adulto por perto, e a carga é feita longe da criança.</div>
+  <div class="marca"><b>●</b> Girassom</div><div class="num">5/6</div>
+</section>
+
+<!-- 6 COMO É FEITO -->
+<section class="pg">
+  <h2>Como é feito</h2>
+  <p class="lead">Tudo desenhado do zero no computador, com peças fáceis de achar.</p>
+  <div class="etapas">
+    <div class="etapa"><div class="k">01</div><b>Impressão 3D</b><span>Caixa, aros e giratório em plástico PETG.</span></div>
+    <div class="etapa"><div class="k">02</div><b>Corte a laser</b><span>Discos e anel de acrílico leitoso que espalham a luz.</span></div>
+    <div class="etapa"><div class="k">03</div><b>Eletrônica</b><span>Duas opções: placa de circuito ou fios soldados.</span></div>
+  </div>
+  <div class="img" style="margin-top:24px"><img src="img/l_gira.jpg" style="width:72%"></div>
+  <div class="status">
+    <h3>Onde estamos</h3>
+    <ul>
+      <li class="ok">Projeto completo: peças 3D, eletrônica, jogos e manual de montagem passo a passo</li>
+      <li class="ok">Encaixes conferidos no computador e peças de teste impressas</li>
+      <li class="vai">Agora: montando o primeiro protótipo de verdade</li>
+    </ul>
+  </div>
+  <div class="marca"><b>●</b> Girassom</div><div class="num">6/6</div>
+</section>
+</body></html>

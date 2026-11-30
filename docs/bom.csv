@@ -26,7 +26,7 @@ eletronica,Placa de circuito impresso 168x120 mm,1,,so versao A; pcb/girassom_ge
 energia,Pack 2S de 18650 soldado a ponto,1,,nunca soldar direto na celula,sim
 energia,BMS 2S 20 A com balanceamento,1,,Mercado Livre MLBU3251135664 (no carrinho),comprar ML
 energia,"Carregador step-up 2S USB-C 5 V para 8,4 V 1 A",1,,Mercado Livre MLBU3212975069; placa medida 38 x 18 mm,comprar ML
-energia,Step-down LM2596 ajustavel HW-411,1,,modulo HW-411; ajustar para 5.0 V,sim
+energia,Step-down LM2596 ajustavel HW-411,1,,modulo HW-411 do usuario; ajustar para 5.0 V,sim
 energia,Fusivel de vidro 1 A 5x20 + porta-fusivel de meio de fio,1,,Ryndack nao tem PTC; 2 fusiveis (1 reserva); logo depois do BMS; precisa de lugar na base,comprar Ryndack
 energia,Chave gangorra KCD1-101 preta,1,,,comprar Ryndack
 mecanica,Inserto de latao M3 para plastico (furo 4.2 mm),24,,"versao B: 14 tampa, 8 base, 2 chassi; ML kit 100 un M3 x 5,7 x 4,6 mm (no carrinho)",comprar ML
@@ -40,4 +40,4 @@ mecanica,Cabo manga 10 vias 26 AWG (1 m = 10 m de fio colorido),1 m,,versao B: l
 mecanica,"Termo-retratil preto 1,6 mm e 2,4 mm",1 m cada,,cobrir toda emenda,comprar Ryndack
 mecanica,Fita Kapton 10 mm,1 rolo,,isolar o ESP32,comprar Ryndack
 mecanica,Abracadeiras pequenas e espuma,,,prender fios e calcar a bateria,confirmar
-energia,Modulo TP4056 micro-USB,0,,nao usado: so carrega 1 celula; fica guardado,sim
+energia,Modulo TP4056 micro-USB do usuario,0,,nao usado: so carrega 1 celula; fica guardado,sim

@@ -1,5 +1,17 @@
 # Histórico
 
+## 0.4.5 + manual de uso (2026-11-29)
+
+O brinquedo foi montado (versão B) e funcionou. Nada mudou nas peças nem no firmware.
+
+- **Manual de uso** para quem cuida da criança: guia rápido, segurança, conhecer o brinquedo, ligar/desligar/dormir, os 8 jogos com um desenho cada, menu dos pais, bateria e carga, limpeza, problemas e ficha. `docs/manual/manual_uso.pdf` e `docs/manual/html/manual_uso.html`, gerados por `gerar_manual_uso.py` e `gerar_pdf_uso.js`. O texto segue o comportamento de `firmware/src/main.cpp`: se o firmware mudar, confira o manual.
+
+## 0.4.5 (2026-11-29)
+
+Só o manual mudou (as peças são as mesmas da 0.4.4, mudou apenas a marcação de versão gravada).
+
+- **Diodo do buzzer bem explicado:** o passo "Buzzer e transistor" do manual B ganhou um desenho grande e numerado com o buzzer, o transistor BC337, os dois resistores e o diodo 1N4148. O desenho mostra onde vai cada perna e que a faixa preta do diodo fica na perna + do buzzer. A lista de peças diz como reconhecer cada uma.
+
 ## 0.4.4 (2026-11-29)
 
 Mais correções da primeira montagem (versão B).
@@ -23,7 +35,7 @@ Correções do manual B depois da primeira montagem de verdade.
 
 - **Carregador medido:** a placa do step-up 2S USB-C tem 38 × 18 mm, não 25 × 18 como o anúncio sugeria. Os trilhos, as paredes laterais e o batente de trás do berço ficaram 13 mm mais compridos para dentro da caixa. As torres e a trava do carregador ficaram no mesmo lugar (agora medidas a partir do lado do USB), então a trava impressa continua servindo.
 - **Para quem já imprimiu a base da v0.4.1:** corte rente ao fundo a paredinha de trás do berço do carregador (a que tem um rasgo no meio, uns 28 mm para dentro da parede do USB) e lixe. A placa apoia nos trilhos curtos e a ponta que sobra fica no ar. O manual traz esse aviso no passo do carregador.
-- **Fotos reais dos componentes** nas tabelas dos dois manuais (`imagens/fotos/`). Por enquanto: ESP32 DevKit, step-down HW-411 e células 18650, recortadas das fotos dos componentes usados. As outras entram quando houver foto: basta salvar `imagens/fotos/<nome>.jpg` com o nome da lista `FOTOS` em `docs/manual/gerar_manuais.py`.
+- **Fotos reais dos componentes** nas tabelas dos dois manuais (`imagens/fotos/`). Por enquanto: ESP32 DevKit, step-down HW-411 e células 18650, recortadas das fotos enviadas pelo usuário. As outras entram quando houver foto: basta salvar `imagens/fotos/<nome>.jpg` com o nome da lista `FOTOS` em `docs/manual/gerar_manuais.py`.
 - **Manual B, passo 10 (insertos do chassi):** figura nova só com o chassi e os dois insertos dourados sobre os postes, e texto que diz onde ficam os postes (na linha do número 1 ao 5 do anel). A figura antiga mostrava os LEDs e confundia.
 - Manual A apontava para `girassom_gerbers_v0.4.1.zip`, que não existe: agora aponta para `girassom_gerbers_v0.4.0.zip` (a placa não mudou).
 - Ainda supostos no carregador: espessura da placa e altura do conector USB-C (centrado na largura).
